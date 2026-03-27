@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORDOFORME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&family=Noto+Sans:wght@300&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --obsidian:      #0B0B0B;
+    --bone:          #F0EEE9;
+    --graphite:      #2C2C2F;
+    --still-silver:  #C6C6C6;
+    --bg:    var(--obsidian);
+    --text:  var(--bone);
+    --muted: var(--still-silver);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html { height: 100%; }
+
+  body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Red Hat Display', sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 4rem 2.6rem;
+    position: relative;
+    cursor: default;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transform: translate(-5vw, 0);
+    user-select: none;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 4.2rem;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: surface 1.6s var(--ease) 0.1s forwards;
+  }
+
+  .stillline {
+    display: block;
+    width: 1px;
+    height: 0;
+    background: linear-gradient(to bottom, transparent, var(--still-silver) 35%, var(--still-silver) 65%, transparent);
+    animation: grow-line 2s var(--ease) 0.3s forwards;
+  }
+
+  @keyframes grow-line { to { height: 2.2rem; } }
+
+  .wordmark {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 700;
+    font-size: clamp(9px, 0.68vw, 11px);
+    letter-spacing: 0.44em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .statement {
+    font-family: 'Red Hat Display', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.8rem, 5.8vw, 5.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    max-width: 13ch;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: surface 1.8s var(--ease) 0.5s forwards;
+  }
+
+  .rule {
+    display: block;
+    width: 0;
+    height: 1px;
+    background: var(--graphite);
+    opacity: 0;
+    margin-top: 3rem;
+    animation: grow-rule 1.4s var(--ease) 1.2s both;
+  }
+
+  @keyframes grow-rule {
+    from { width: 0;     opacity: 0.55; }
+    to   { width: 100%;  opacity: 0.55; }
+  }
+
+  .caption-row {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    margin-top: 1.6rem;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: surface 1.6s var(--ease) 1.4s forwards;
+  }
+
+  .caption {
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(7.5px, 0.6vw, 10px);
+    letter-spacing: 0.3em;
+    color: var(--still-silver);
+    text-transform: uppercase;
+    opacity: 0.45;
+  }
+
+  .dot {
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--graphite);
+    flex-shrink: 0;
+  }
+
+  .contact-block {
+    margin-top: 3.8rem;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: surface 1.6s var(--ease) 1.8s forwards;
+  }
+
+  .inquire {
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(7.5px, 0.58vw, 9.5px);
+    letter-spacing: 0.38em;
+    color: var(--still-silver);
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.4;
+    position: relative;
+    transition: opacity 0.8s ease, letter-spacing 0.9s var(--ease);
+    user-select: none;
+  }
+
+  .inquire::before {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--still-silver);
+    transition: width 1s var(--ease);
+  }
+
+  .inquire:hover         { opacity: 0.85; letter-spacing: 0.46em; }
+  .inquire:hover::before { width: 100%; }
+  .inquire.hidden        { opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+
+  .form-reveal {
+    display: flex;
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 0;
+    transition: max-height 1.2s var(--ease), opacity 1s ease, margin-top 0.8s ease;
+  }
+
+  .form-reveal.open {
+    max-height: 20rem;
+    opacity: 1;
+    margin-top: 1.6rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.4rem;
+  }
+
+  .form-label {
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 300;
+    font-size: 7px;
+    letter-spacing: 0.36em;
+    color: var(--still-silver);
+    opacity: 0.35;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    user-select: none;
+  }
+
+  .form-input,
+  .form-textarea {
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(9px, 0.7vw, 11px);
+    letter-spacing: 0.14em;
+    color: var(--bone);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--graphite);
+    outline: none;
+    padding: 0.4rem 0;
+    width: clamp(220px, 24vw, 340px);
+    transition: border-color 0.6s ease;
+    caret-color: var(--still-silver);
+  }
+
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    color: var(--still-silver);
+    opacity: 0.18;
+  }
+
+  .form-input:focus,
+  .form-textarea:focus  { border-color: var(--still-silver); }
+  .form-input.invalid,
+  .form-textarea.invalid { border-color: var(--still-silver); opacity: 0.9; }
+
+  .form-textarea {
+    resize: none;
+    height: 2.6rem;
+    overflow: hidden;
+    line-height: 1.6;
+  }
+
+  .form-submit {
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 300;
+    font-size: 7px;
+    letter-spacing: 0.38em;
+    color: var(--still-silver);
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 1.6rem;
+    opacity: 0.4;
+    position: relative;
+    align-self: flex-start;
+    transition: opacity 0.6s ease, letter-spacing 0.8s var(--ease);
+    user-select: none;
+  }
+
+  .form-submit::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--still-silver);
+    transition: width 0.9s var(--ease);
+  }
+
+  .form-submit:hover         { opacity: 0.85; letter-spacing: 0.46em; }
+  .form-submit:hover::before { width: 100%; }
+  .form-submit:disabled      { opacity: 0.2; cursor: default; pointer-events: none; }
+
+  .form-sent {
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 300;
+    font-size: 7px;
+    letter-spacing: 0.38em;
+    color: var(--still-silver);
+    text-transform: uppercase;
+    display: block;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 0;
+    transition: opacity 1.2s ease, height 0.6s ease, margin-top 0.6s ease;
+  }
+
+  .form-sent.visible {
+    height: 1.4rem;
+    opacity: 0.5;
+    margin-top: 1.2rem;
+  }
+
+  .meta-br {
+    position: fixed;
+    bottom: 2rem;
+    right: 2.4rem;
+    text-align: right;
+    opacity: 0;
+    animation: surface 2s ease 2.4s forwards;
+    user-select: none;
+  }
+
+  .meta-br span {
+    display: block;
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 300;
+    font-size: 7px;
+    letter-spacing: 0.24em;
+    color: var(--still-silver);
+    opacity: 0.22;
+    text-transform: uppercase;
+    line-height: 2.2;
+  }
+
+  @keyframes surface {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 3rem 2.4rem; place-items: start center; padding-top: 5rem; }
+    .field { transform: none; }
+    .statement { font-size: clamp(2.6rem, 10.5vw, 3.8rem); }
+    .form-input, .form-textarea { width: 100%; min-width: 0; }
+    .meta-br { display: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<main class="field" role="main">
+
+  <div class="logo" aria-label="OrdoForme">
+    <span class="stillline" aria-hidden="true"></span>
+    <span class="wordmark">OrdoForme</span>
+  </div>
+
+  <h1 class="statement">
+    Form is<br>
+    discipline<br>
+    made visible.
+  </h1>
+
+  <span class="rule" aria-hidden="true"></span>
+
+  <div class="caption-row" aria-hidden="true">
+    <span class="caption">Controlled Aesthetic Practice</span>
+    <span class="dot"></span>
+    <span class="caption">MMXXV</span>
+  </div>
+
+  <div class="contact-block">
+
+    <button class="inquire" id="inquire-btn" aria-label="Open inquiry form" onclick="openForm()">
+      Inquire
+    </button>
+
+    <div class="form-reveal" id="inquiry-form" aria-live="polite" aria-label="Inquiry form">
+      <div class="form-field">
+        <label class="form-label" for="f-name">Name</label>
+        <input class="form-input" id="f-name" type="text" placeholder="—" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="f-email">Email Address</label>
+        <input class="form-input" id="f-email" type="email" placeholder="—" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="f-note">Note</label>
+        <textarea class="form-textarea" id="f-note" rows="1" placeholder="—" spellcheck="false"></textarea>
+      </div>
+      <button class="form-submit" id="form-submit-btn" aria-label="Submit inquiry" onclick="submitForm(event)">
+        Send
+      </button>
+      <span class="form-sent" id="form-sent" aria-live="assertive">Received.</span>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="meta-br" aria-hidden="true">
+  <span>The Discipline of Form</span>
+</div>
+
+<script>
+  // ── FORMSPREE INTEGRATION ─────────────────────────────────
+  //
+  // HOW TO SET UP:
+  // 1. Go to https://formspree.io and create a free account
+  // 2. Create a new form — name it "OrdoForme Inquiries"
+  // 3. Copy your form ID (looks like: xpwzgkla)
+  // 4. Replace 'YOUR_FORM_ID' below with that ID
+  //
+  // Submissions will arrive at your registered email
+  // and appear in your Formspree dashboard.
+  // Free tier: 50 submissions/month. More than sufficient.
+  //
+  const FORMSPREE_ID = 'mqegaoab';
+  const FORMSPREE_URL = `https://formspree.io/f/${FORMSPREE_ID}`;
+
+  function openForm() {
+    document.getElementById('inquire-btn').classList.add('hidden');
+    document.getElementById('inquiry-form').classList.add('open');
+    setTimeout(() => document.getElementById('f-name').focus(), 700);
+  }
+
+  function validate(name, email) {
+    let valid = true;
+    const nameEl  = document.getElementById('f-name');
+    const emailEl = document.getElementById('f-email');
+    nameEl.classList.remove('invalid');
+    emailEl.classList.remove('invalid');
+
+    if (!name) {
+      nameEl.classList.add('invalid');
+      nameEl.focus();
+      valid = false;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      emailEl.classList.add('invalid');
+      if (valid) emailEl.focus();
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  async function submitForm(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const note  = document.getElementById('f-note').value.trim();
+
+    if (!validate(name, email)) return;
+
+    // Lock the button during submission
+    const submitBtn = document.getElementById('form-submit-btn');
+    submitBtn.disabled = true;
+
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({ name, email, note })
+      });
+
+      if (!res.ok) throw new Error('Submission failed');
+
+      // Dissolve fields, surface confirmation
+      const form   = document.getElementById('inquiry-form');
+      const fields = form.querySelectorAll('.form-field, #form-submit-btn');
+      fields.forEach(el => {
+        el.style.transition  = 'opacity 0.6s ease';
+        el.style.opacity     = '0';
+        el.style.pointerEvents = 'none';
+      });
+      setTimeout(() => {
+        fields.forEach(el => { el.style.display = 'none'; });
+        document.getElementById('form-sent').classList.add('visible');
+      }, 650);
+
+    } catch (err) {
+      // Silent failure — re-enable Send so user can retry
+      // No loud error state; system stays composed
+      submitBtn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
